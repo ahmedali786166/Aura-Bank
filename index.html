@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Centural Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-vibe"></div>
+
+ 
+    <div id="wrong-pin-overlay" class="overlay priority-high">
+        <div class="popup-box error-style">
+            <div class="status-icon pulse-red">✕</div>
+            <h3>SECURITY ALERT</h3>
+            <p>Access Denied. Verification failed.</p>
+            <button class="status-btn err" onclick="closeWrongPin()">RE-ENTER PIN</button>
+        </div>
+    </div>
+
+  
+    <div id="tx-overlay" class="overlay">
+        <div class="popup-box tx-style">
+            <h2 id="tx-title">AUTHORIZE</h2>
+            <div class="input-group" id="tx-fields"></div>
+            <div class="btn-group-premium">
+                <button class="p-btn-cancel" onclick="closeTx()">CANCEL</button>
+                <button class="p-btn-confirm" id="tx-confirm">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-overlay" class="overlay">
+        <div class="popup-box success-style">
+            <div class="status-icon">✦</div>
+            <h3>SUCCESS</h3>
+            <p id="success-msg">Operation completed.</p>
+            <button class="status-btn" onclick="closeSuccess()">CONTINUE</button>
+        </div>
+    </div>
+
+    <div class="terminal-shell">
+      ->
+        <div id="login-view" class="view active">
+            <div class="scanner-zone">
+                <div class="scan-line"></div>
+                <div class="lock-shield">🔒</div>
+            </div>
+            <h1 class="brand-glow">AURA CENTRAL BANK </h1>
+            <div class="pin-display" id="pin-dots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="key-grid">
+                <button onclick="tap('1')">1</button><button onclick="tap('2')">2</button><button onclick="tap('3')">3</button>
+                <button onclick="tap('4')">4</button><button onclick="tap('5')">5</button><button onclick="tap('6')">6</button>
+                <button onclick="tap('7')">7</button><button onclick="tap('8')">8</button><button onclick="tap('9')">9</button>
+                <button class="special-btn" onclick="clearPin()">CLR</button>
+                <button onclick="tap('0')">0</button>
+                <button class="special-btn ok-btn" onclick="verify()">GO</button>
+            </div>
+        </div>
+
+      
+        <div id="dash-view" class="view">
+            <div class="header">
+                <div class="pfp-container">
+                    <div class="orbit-ring"></div>
+                    <div class="pfp-inner">
+                        <img src="https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/5f78fb9135cd2e5bda9c548c441fcc35~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c787070a&x-expires=1777899600&x-signature=MPovDPhA6DeHicp4Xc7%2BSRiCfTg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my" alt="Ahmed Ali">
+                    </div>
+                </div>
+                <div class="user-info">
+                    <h2>Ahmed Ali</h2>
+                    <span>ID: 480337</span>
+                </div>
+                <button class="power-off" onclick="location.reload()">⏻</button>
+            </div>
+
+            <div class="balance-card">
+                <p>TOTAL BALANCE</p>
+                <h1 id="bal-val">$0.00</h1>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-item" onclick="openTx('deposit')">DEPOSIT</button>
+                <button class="nav-item" onclick="openTx('withdraw')">WITHDRAW</button>
+                <button class="nav-item full-width" onclick="openTx('transfer')">SECURE TRANSFER</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

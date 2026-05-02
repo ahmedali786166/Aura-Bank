@@ -1,0 +1,73 @@
+:root {
+    --neon: #00f2ff;
+    --red: #ff0055;
+    --green: #00ffaa;
+    --dark: #08090b;
+}
+
+body { margin: 0; background: #000; color: #fff; font-family: 'Rajdhani'; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.bg-vibe { position: absolute; inset: 0; background: radial-gradient(circle, #0d1117 0%, #000 100%); z-index: -1; }
+
+.terminal-shell { 
+    width: 360px; height: 720px; background: rgba(10, 12, 16, 0.98); 
+    border: 1px solid rgba(0, 242, 255, 0.2); border-radius: 40px; 
+    padding: 30px; position: relative; box-sizing: border-box;
+}
+
+.view { display: none; flex-direction: column; height: 100%; }
+.view.active { display: flex; }
+
+.brand-glow { font-family: 'Orbitron'; font-size: 30px; font-weight: 900; text-align: center; color: var(--neon); text-shadow: 0 0 15px var(--neon); margin: 20px 0; }
+
+
+.header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; position: relative; }
+.pfp-container { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+.orbit-ring {
+    position: absolute; inset: -4px; border: 2px solid transparent;
+    border-top: 2px solid var(--neon); border-bottom: 2px solid var(--neon);
+    border-radius: 50%; animation: spin 4s linear infinite; z-index: 1;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pfp-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 2px solid #000; position: relative; z-index: 2; }
+.pfp-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.priority-high { z-index: 2000 !important; }
+.popup-box { width: 300px; background: var(--dark); border-radius: 30px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); text-align: center; box-sizing: border-box; }
+.tx-style { border: 1px solid var(--neon); }
+
+.key-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px; }
+.key-grid button {
+    background: rgba(255,255,255,0.03); border: 1px solid #1a1b1f; color: #fff;
+    padding: 20px; border-radius: 15px; font-family: 'Orbitron'; cursor: pointer; transition: 0.2s;
+}
+.key-grid button:hover { background: var(--neon); color: #000; transform: scale(1.05); }
+
+.pin-display { display: flex; justify-content: center; gap: 12px; margin: 20px 0; }
+.pin-display span { width: 12px; height: 12px; border: 2px solid var(--neon); border-radius: 50%; transition: 0.3s; }
+.pin-display span.active { background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+
+
+.input-group input, .input-group select {
+    width: 100%; background: #121317; border: 1px solid #222; padding: 12px; 
+    border-radius: 10px; margin-bottom: 10px; color: #fff; text-align: center; box-sizing: border-box;
+}
+.btn-group-premium { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.p-btn-cancel { background: #1a1a1a; color: #888; border: none; border-radius: 10px; padding: 12px; cursor: pointer; }
+.p-btn-confirm { background: var(--neon); color: #000; border: none; border-radius: 10px; padding: 12px; font-weight: 900; cursor: pointer; }
+
+
+.pulse-red { color: var(--red); font-size: 40px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.status-btn { width: 100%; padding: 14px; border-radius: 10px; border: none; font-family: 'Orbitron'; font-weight: 700; margin-top: 10px; cursor: pointer; }
+.status-btn.err { background: var(--red); color: #fff; }
+
+.balance-card { background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px; border-left: 4px solid var(--neon); margin-bottom: 25px; }
+.nav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nav-item { background: #0d0e12; border: 1px solid #222; color: #fff; padding: 18px; border-radius: 15px; cursor: pointer; font-family: 'Orbitron'; font-size: 10px; }
+.full-width { grid-column: span 2; border-color: var(--neon); color: var(--neon); }
+
+.scanner-zone { height: 80px; position: relative; display: flex; align-items: center; justify-content: center; }
+.scan-line { position: absolute; width: 100%; height: 2px; background: var(--neon); animation: scan 3s infinite; box-shadow: 0 0 10px var(--neon); }
+@keyframes scan { 0%, 100% { top: 0; } 50% { top: 100%; } }
